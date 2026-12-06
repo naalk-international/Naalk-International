@@ -1,0 +1,278 @@
+
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10172e">
+<title>NAALK INTERNATIONAL</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f3f5fa;color:#17213b}
+header{background:#10172e;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:19px;font-weight:bold;color:#d6b6ff}
+nav{display:flex;gap:15px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:13px}
+.hero{background:linear-gradient(130deg,#10172e,#56318c);color:white;text-align:center;padding:65px 18px}
+.hero h1{font-size:34px;margin-bottom:15px}
+.hero p{max-width:650px;margin:auto;color:#e4dff1}
+.btn{border:0;background:#7545b8;color:white;padding:12px 19px;border-radius:7px;cursor:pointer;font-weight:bold}
+.btn.light{background:#d6b6ff;color:#10172e}
+section{padding:40px 6%;text-align:center}
+h2{color:#56318c;margin-bottom:12px}
+.intro{color:#68728a;margin-bottom:25px}
+.dashboard{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px}
+.tile{background:white;border-radius:12px;padding:22px 10px;box-shadow:0 3px 12px #0000000d;cursor:pointer;border:1px solid #e9e7f1}
+.tile:hover{border-color:#7545b8}
+.tile span{font-size:27px;display:block;margin-bottom:10px}
+.tile h3{font-size:15px;color:#56318c}
+.panel{background:white;padding:22px;border-radius:12px;max-width:850px;margin:20px auto;box-shadow:0 3px 14px #0000000d;text-align:left}
+.panel h3{color:#56318c;margin-bottom:12px}
+input,select,textarea{width:100%;padding:12px;margin:8px 0 14px;border:1px solid #d7dbea;border-radius:7px;font-size:14px}
+label{font-size:13px;font-weight:bold}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.item{padding:13px;border-bottom:1px solid #eee}
+.item strong{color:#56318c}
+.status{font-size:12px;color:#68728a}
+footer{background:#10172e;color:white;text-align:center;padding:25px;font-size:13px}
+.hidden{display:none}
+.note{background:#fff6df;color:#73541a;padding:13px;border-radius:8px;font-size:13px;margin:15px 0}
+@media(max-width:600px){
+ header{justify-content:center}
+ nav{justify-content:center}
+ .hero h1{font-size:27px}
+ section{padding:30px 5%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">NAALK INTERNATIONAL</div>
+ <nav>
+  <a href="#home">Nyumbani</a>
+  <a href="#platform">Huduma</a>
+  <a href="#groups">Groups</a>
+  <a href="#account">Akaunti</a>
+  <a href="#owner">Mmiliki</a>
+ </nav>
+</header>
+
+<main>
+
+<div class="hero" id="home">
+ <h1>WELCOME TO NAALK INTERNATIONAL</h1>
+ <p>
+  One Platform. Multiple Opportunities.
+  Mawasiliano, biashara, teknolojia, AI
+  na maendeleo katika mfumo mmoja.
+ </p>
+ <br>
+ <a href="#platform"><button class="btn light">INGIA KWENYE JUKWAA</button></a>
+</div>
+
+<section id="platform">
+ <h2>NAALK DIGITAL PLATFORM</h2>
+ <p class="intro">Huduma zote katika sehemu moja.</p>
+
+ <div class="dashboard">
+  <a class="tile" href="#groups"><span>💬</span><h3>Mawasiliano</h3></a>
+  <a class="tile" href="#groups"><span>👥</span><h3>Groups</h3></a>
+  <a class="tile" href="#languages"><span>🌍</span><h3>Lugha</h3></a>
+  <a class="tile" href="#business"><span>🛍️</span><h3>Biashara</h3></a>
+  <a class="tile" href="#calls"><span>📹</span><h3>Video Call</h3></a>
+  <a class="tile" href="#payments"><span>💳</span><h3>Malipo</h3></a>
+  <a class="tile" href="#ai"><span>🤖</span><h3>NAALK AI</h3></a>
+  <a class="tile" href="#account"><span>👤</span><h3>Wasifu</h3></a>
+  <a class="tile" href="#owner"><span>⚙️</span><h3>Usimamizi</h3></a>
+ </div>
+</section>
+
+<section id="groups">
+ <h2>NAALK GROUPS</h2>
+ <p class="intro">
+  Tengeneza vikundi, shiriki mawazo na
+  unganisha watu kutoka maeneo mbalimbali.
+ </p>
+
+ <div class="panel">
+  <h3>Tengeneza Kikundi Kipya</h3>
+
+  <label>Jina la kikundi</label>
+  <input id="groupName" placeholder="Mfano: NAALK Technology">
+
+  <label>Maelezo ya kikundi</label>
+  <textarea id="groupDescription" placeholder="Eleza madhumuni ya kikundi"></textarea>
+
+  <label>Aina ya kikundi</label>
+  <select id="groupType">
+   <option value="Private">Private Group</option>
+   <option value="Public">Public Group</option>
+  </select>
+
+  <button class="btn" onclick="createGroup()">TENGENEZA GROUP</button>
+
+  <div class="note">
+   Hili ni jaribio la awali. Vikundi vitahifadhiwa kwenye
+   ukurasa huu kwa muda wa matumizi ya sasa pekee.
+  </div>
+ </div>
+
+ <div class="panel">
+  <h3>Vikundi Vyangu</h3>
+  <div id="groupList">
+   <p class="status">Bado hakuna vikundi vilivyotengenezwa.</p>
+  </div>
+ </div>
+</section>
+
+<section id="languages">
+ <h2>GLOBAL LANGUAGE SYSTEM</h2>
+ <div class="panel">
+  <label>Chagua lugha</label>
+  <select id="language">
+   <option>Kiswahili</option>
+   <option>English</option>
+   <option>French</option>
+   <option>Arabic</option>
+   <option>Spanish</option>
+   <option>Portuguese</option>
+   <option>Chinese</option>
+  </select>
+  <p class="status">Uteuzi wa lugha ni mfano wa kiolesura. Tafsiri kamili itaunganishwa baadaye.</p>
+ </div>
+</section>
+
+<section id="business">
+ <h2>NAALK BUSINESS</h2>
+ <div class="dashboard">
+  <div class="tile"><span>🏪</span><h3>Online Stores</h3></div>
+  <div class="tile"><span>📦</span><h3>Products</h3></div>
+  <div class="tile"><span>🤝</span><h3>Partnership</h3></div>
+  <div class="tile"><span>📊</span><h3>Business Management</h3></div>
+ </div>
+ <p class="intro">Soko la kidijitali kwa wanunuzi na wauzaji.</p>
+</section>
+
+<section id="calls">
+ <h2>VIDEO & AUDIO CALLS</h2>
+ <div class="panel">
+  <p>Huduma za mawasiliano ya sauti na video.</p>
+  <p class="status">Video conferencing itaunganishwa kupitia mfumo salama wa mawasiliano na seva ya signaling.</p>
+  <button class="btn" disabled>VIDEO CALL - IN DEVELOPMENT</button>
+ </div>
+</section>
+
+<section id="payments">
+ <h2>NAALK PAYMENT SYSTEM</h2>
+ <div class="panel">
+  <h3>Malipo na Miamala</h3>
+  <p>Usimamizi wa malipo ya huduma, bidhaa na biashara.</p>
+  <div class="note">
+   Hakuna malipo halisi yanayofanyika katika toleo hili.
+   Mfumo utaunganishwa na mtoa huduma wa malipo
+   aliyeidhinishwa na utalinda taarifa za kifedha.
+  </div>
+  <button class="btn" disabled>PAYMENT SYSTEM - IN DEVELOPMENT</button>
+ </div>
+</section>
+
+<section id="ai">
+ <h2>NAALK ARTIFICIAL INTELLIGENCE</h2>
+ <div class="panel">
+  <h3>NAALK AI ENGINE</h3>
+  <p>
+   Msingi wa kuunganisha msaidizi wa AI,
+   uchambuzi wa taarifa na huduma za akili bandia.
+  </p>
+  <p class="status">AI engine itajengwa na kuunganishwa kupitia backend.</p>
+ </div>
+</section>
+
+<section id="account">
+ <h2>USER ACCOUNT & RECORDS</h2>
+ <div class="panel">
+  <h3>Wasifu wa Mtumiaji</h3>
+  <label>Jina la mtumiaji</label>
+  <input placeholder="Jina lako" disabled>
+
+  <label>Email</label>
+  <input placeholder="Email address" disabled>
+
+  <p class="status">
+   Usajili, login, historia ya matumizi na kumbukumbu
+   za watumiaji zitaunganishwa na database salama.
+  </p>
+ </div>
+</section>
+
+<section id="owner">
+ <h2>OWNER ADMINISTRATION</h2>
+ <div class="panel">
+  <h3>NAALK OWNER DASHBOARD</h3>
+  <div class="item">👥 Usimamizi wa watumiaji</div>
+  <div class="item">💰 Mapato na miamala</div>
+  <div class="item">🛍️ Usimamizi wa biashara</div>
+  <div class="item">💬 Usimamizi wa vikundi</div>
+  <div class="item">🔐 Usalama wa mfumo</div>
+  <div class="item">📚 Kumbukumbu na taarifa</div>
+  <div class="note">
+   Dashboard hii ni mfano wa muonekano.
+   Udhibiti halisi wa mmiliki utahitaji akaunti
+   ya admin iliyothibitishwa na backend salama.
+  </div>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <p>© 2026 NAALK INTERNATIONAL</p>
+ <p>INNOVATION • TECHNOLOGY • GLOBAL DEVELOPMENT</p>
+</footer>
+
+<script>
+const groups = [];
+
+function createGroup(){
+ const name = document.getElementById("groupName").value.trim();
+ const description = document.getElementById("groupDescription").value.trim();
+ const type = document.getElementById("groupType").value;
+
+ if(!name){
+  alert("Tafadhali weka jina la kikundi.");
+  return;
+ }
+
+ groups.push({name,description,type});
+
+ const list = document.getElementById("groupList");
+ list.innerHTML = "";
+
+ groups.forEach((group,index)=>{
+  const item = document.createElement("div");
+  item.className = "item";
+
+  const title = document.createElement("strong");
+  title.textContent = group.name;
+
+  const details = document.createElement("p");
+  details.textContent = group.description || "Hakuna maelezo.";
+
+  const privacy = document.createElement("p");
+  privacy.className = "status";
+  privacy.textContent = group.type + " • Demo group";
+
+  item.append(title,details,privacy);
+  list.appendChild(item);
+ });
+
+ document.getElementById("groupName").value = "";
+ document.getElementById("groupDescription").value = "";
+}
+</script>
+
+</body>
+</html>
